@@ -858,7 +858,11 @@
 				}
 
 				function updateTravelAuthTotal() {
-					travelAuthTotalDisplay.textContent = currencyFormatter.format(computeTravelAuthTotal());
+					const formatted = currencyFormatter.format(computeTravelAuthTotal());
+					travelAuthTotalDisplay.textContent = formatted;
+					if (currentMode === "travel") {
+						summaryTotalDisplay.textContent = formatted;
+					}
 				}
 
 				// Cover sheet breakdown in the four categories Accounts Payable asks for.
@@ -919,7 +923,7 @@
 						return computeTuitionTotal();
 					}
 					if (currentMode === "travel") {
-						return 0;
+						return computeTravelAuthTotal();
 					}
 					return computeTravelTotal();
 				}
@@ -1593,7 +1597,8 @@
 							height: 78,
 							color: colors.soft
 						});
-						page.drawText("Faculty Development Application", {
+						const headerTitle = currentPacketMode === "travel" ? "Travel Authorization" : "Faculty Development Application";
+						page.drawText(headerTitle, {
 							x: margin + 18,
 							y: pageHeight - 74,
 							size: 22,
@@ -1607,25 +1612,14 @@
 							font: regularFont,
 							color: colors.muted
 						});
-						if (currentPacketMode === "travel") {
-							// Too long to share the subtitle line, so it gets its own line.
-							page.drawText("No Faculty Development funds requested", {
-								x: margin + 18,
-								y: pageHeight - 109,
-								size: 10,
-								font: boldFont,
-								color: colors.accent
-							});
-						} else {
-							const totalLabel = "Estimated total: " + currencyFormatter.format(computeCurrentModeTotal());
-							page.drawText(totalLabel, {
-								x: pageWidth - margin - boldFont.widthOfTextAtSize(totalLabel, 11),
-								y: pageHeight - 94,
-								size: 11,
-								font: boldFont,
-								color: colors.accent
-							});
-						}
+						const totalLabel = "Estimated total: " + currencyFormatter.format(computeCurrentModeTotal());
+						page.drawText(totalLabel, {
+							x: pageWidth - margin - boldFont.widthOfTextAtSize(totalLabel, 11),
+							y: pageHeight - 94,
+							size: 11,
+							font: boldFont,
+							color: colors.accent
+						});
 						cursorY = pageHeight - 140;
 					}
 
@@ -2324,7 +2318,10 @@
 				}
 
 				async function generatePdfPacket() {
-					const approvalReminder = "Next steps:\n1. Get your department chair or supervisor approval first.\n2. Then email the signed application to the chair of Faculty Development for review.\n3. This signed application will count as your travel authorization.";
+					const isTravelPacket = currentMode === "travel";
+					const approvalReminder = isTravelPacket
+						? "Next steps:\n1. Get your department chair or supervisor approval first.\n2. Then forward the signed packet for cabinet and Accounts Payable approval.\n3. This signed packet will count as your travel authorization."
+						: "Next steps:\n1. Get your department chair or supervisor approval first.\n2. Then email the signed application to the chair of Faculty Development for review.\n3. This signed application will count as your travel authorization.";
 
 					if (!window.PDFLib) {
 						setStatus("The PDF library did not load. Refresh the page and try again.", "error");
@@ -2351,7 +2348,9 @@
 						link.click();
 						link.remove();
 						window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 2000);
-						setStatus("PDF packet generated successfully. Download it, get department chair or supervisor approval first, then email the signed application to the chair of Faculty Development for review. This signed application counts as travel authorization.", "success");
+						setStatus(isTravelPacket
+							? "PDF packet generated successfully. Download it, get department chair or supervisor approval first, then forward the signed packet for cabinet and Accounts Payable approval. This signed packet counts as travel authorization."
+							: "PDF packet generated successfully. Download it, get department chair or supervisor approval first, then email the signed application to the chair of Faculty Development for review. This signed application counts as travel authorization.", "success");
 						window.alert(approvalReminder);
 					} catch (error) {
 						console.error(error);
@@ -2713,7 +2712,7 @@
 									<h1> Faculty Development Application </h1>
 									<h3>An application builder for conference travel, tuition reimbursement, and travel authorization.</h3>
 									<p>
-										This page lets you build a conference travel packet, a tuition reimbursement packet, or a travel authorization packet for travel funded from elsewhere,
+										This page lets you build a conference travel packet, a tuition reimbursement packet, or a travel authorization packet,
 										then generates a completed PDF application for you to forward to your department chair, and then the Faculty Development Committee for review.  Please note: For all cost estimates, documentation must be provided.
 									</p>
 									<!-- <ul class="grant-hero-points">
@@ -2814,7 +2813,7 @@
 								<div class="grant-tabs">
 									<div class="grant-section-header">
 										<h2>Application Type</h2>
-										<p>Choose whether you are building a conference travel packet, a tuition reimbursement packet, or a travel authorization packet for travel funded from elsewhere.</p>
+										<p>Choose whether you are building a conference travel packet, a tuition reimbursement packet, or a travel authorization packet.</p>
 									</div>
 									<div class="grant-tab-list" role="tablist" aria-label="Application Type Tabs">
 										<button type="button" class="button grant-tab is-active" id="conference-tab" data-tab-button data-mode="conference" role="tab" aria-controls="conference-panel" aria-selected="true">Conference Travel</button>
@@ -3039,7 +3038,7 @@
 									<div class="grant-section">
 										<div class="grant-section-header">
 											<h2>Travel Details</h2>
-											<p>Use this tab when you are traveling on college business but the funding is coming from elsewhere, so you are not requesting any Faculty Development money. This still builds a signed travel authorization packet.</p>
+											<p>Use this tab when you only need a travel authorization for college business, whatever the funding source. This builds a signed travel authorization packet.</p>
 										</div>
 										<fieldset class="grant-fieldset">
 											<legend>Trip</legend>
@@ -3106,7 +3105,7 @@
 									<div class="grant-section">
 										<div class="grant-section-header">
 											<h2>Purpose and Funding Source</h2>
-											<p>Explain the purpose of the travel and where the funding is coming from, since no Faculty Development money is being requested on this packet.</p>
+											<p>Explain the purpose of the travel and where the funding is coming from.</p>
 										</div>
 										<div class="row gtr-uniform">
 											<div class="col-12">
@@ -3134,7 +3133,7 @@
 									<div class="grant-section">
 										<div class="grant-section-header">
 											<h2>Estimated Travel Costs</h2>
-											<p>No Faculty Development money is requested here, but Accounts Payable still needs the estimate for the travel authorization cover sheet. Enter zero for anything that does not apply.</p>
+											<p>Accounts Payable needs the estimate for the travel authorization cover sheet. Enter zero for anything that does not apply.</p>
 										</div>
 										<div class="grant-cost-grid">
 											<div class="grant-cost-card">
@@ -3158,7 +3157,7 @@
 										<div class="grant-total-bar">
 											<div class="grant-total-label">
 												<strong>Total Estimated Travel Cost</strong>
-												<span>Charged to the funding source above, not to Faculty Development.</span>
+												<span>Charged to the funding source above.</span>
 											</div>
 											<div class="grant-total-amount" id="travel-auth-total">$0.00</div>
 										</div>
@@ -3301,7 +3300,7 @@
 								<div class="grant-section grant-mode-section" data-mode-section="conference tuition">
 									<div class="grant-section-header">
 										<h2>Funding Request</h2>
-										<p>Conference travel and tuition reimbursement both use the same Faculty Development annual limit of $1,100 per academic year per faculty member.  Requests above that amount can still be noted in case a second round of funding becomes available.  Travel authorization packets skip this section since no Faculty Development money is being requested.</p>
+										<p>Conference travel and tuition reimbursement both use the same Faculty Development annual limit of $1,100 per academic year per faculty member.  Requests above that amount can still be noted in case a second round of funding becomes available.  Travel authorization packets skip this section.</p>
 									</div>
 									<div class="grant-funding-grid">
 										<div class="grant-cost-card">
