@@ -2286,7 +2286,7 @@
 						drawField("Venue / Hotel", getValue("event-venue") || "Not provided");
 						drawField("Travel Origin", getValue("travel-origin") || "Not provided");
 						drawField("Transportation", getTransportSummary());
-						drawField("Travel Coordination / Town & Country Details", getValue("travel-coordination") || "Not provided");
+						drawField("Travel Coordination Estimates", getValue("travel-coordination") || "Not provided");
 
 						drawSectionTitle("Rationale and Outcomes");
 						drawField("Brief Description / Rationale", getValue("rationale"));
@@ -2813,7 +2813,7 @@
 								<div class="grant-tabs">
 									<div class="grant-section-header">
 										<h2>Application Type</h2>
-										<p>Choose whether you are building a conference travel packet, a tuition reimbursement packet, or a travel authorization packet.</p>
+										<p>Choose whether you are building a (1) conference travel packet or a (2) tuition reimbursement packet. Note: The third &quot;Travel Authorization&quot; option would be used only when you are informing FLCC of travel that is being funded from other sources (i.e., not faculty development funding). The &quot;Travel Authorization&quot; tab is not used when you are already completing the conference travel or tuition reimbursement forms.</p>
 									</div>
 									<div class="grant-tab-list" role="tablist" aria-label="Application Type Tabs">
 										<button type="button" class="button grant-tab is-active" id="conference-tab" data-tab-button data-mode="conference" role="tab" aria-controls="conference-panel" aria-selected="true">Conference Travel</button>
@@ -2911,10 +2911,10 @@
 												</div>
 												<div class="col-12">
 													<div class="grant-label-row">
-														<label for="travel-coordination">Travel Coordination / Town &amp; Country Details</label>
-														<span class="grant-help">Copy and paste the airfare and/or hotel estimate email from a Town &amp; Country representative.</span>
+														<label for="travel-coordination">Travel Coordination Estimates</label>
+														<span class="grant-help">Copy and paste the airfare and/or hotel estimates provided through Travel Coordination.</span>
 													</div>
-													<textarea id="travel-coordination" name="travel-coordination" rows="3" placeholder="Paste the text from the Town & Country email here, such as T&C's airfare and/or hotel estimate, so the travel details are captured exactly as sent."></textarea>
+													<textarea id="travel-coordination" name="travel-coordination" rows="3" placeholder="Paste the Travel Coordination estimates here, such as airfare and/or hotel estimates, so the travel details are captured exactly as provided."></textarea>
 												</div>
 											</div>
 										</fieldset>
@@ -3038,7 +3038,7 @@
 									<div class="grant-section">
 										<div class="grant-section-header">
 											<h2>Travel Details</h2>
-											<p>Use this tab when you only need a travel authorization for college business, whatever the funding source. This builds a signed travel authorization packet.</p>
+											<p>Use this tab only to inform FLCC of travel funded from other sources (i.e., not faculty development funding). This builds a signed travel authorization packet. Do not use this tab when you are already completing the conference travel or tuition reimbursement forms.</p>
 										</div>
 										<fieldset class="grant-fieldset">
 											<legend>Trip</legend>
@@ -3338,7 +3338,7 @@
 								<div class="grant-section">
 									<div class="grant-section-header">
 										<h2>Supporting Documentation</h2>
-										<p>Attach the event materials, travel screenshots, syllabus, tuition statement, Town &amp; Country estimates, schedules, or other PDFs/images that support the active application type.  ALL cost estimates above must be supported by documentation!</p>
+										<p>Attach the event materials, travel screenshots, syllabus, tuition statement, Travel Coordination estimates, schedules, or other PDFs/images that support the active application type.  ALL cost estimates above must be supported by documentation!</p>
 									</div>
 									<div class="grant-upload-shell">
 										<input class="grant-hidden-input" type="file" id="supporting-docs" accept=".pdf,image/*" multiple />
@@ -3380,10 +3380,10 @@
 											</div>
 										</div>
 										<div class="grant-check-item">
-											<input class="grant-check-input" type="checkbox" id="check-travel-agent" data-checklist-item data-checklist-label="Town and Country Travel estimate email for flights, trains, and/or hotel costs, plus any cheaper comparison option if applicable." required />
+											<input class="grant-check-input" type="checkbox" id="check-travel-agent" data-checklist-item data-checklist-label="Travel Coordination estimates for flights, trains, and/or hotel costs, plus any cheaper comparison option if applicable." required />
 											<div class="grant-check-copy">
-												<label for="check-travel-agent">Town &amp; Country Travel estimate email for flights, train, and/or hotel</label>
-												<p>Especially needed when airfare is involved. If you found a cheaper option, include that price alongside the Town &amp; Country estimate.</p>
+												<label for="check-travel-agent">Travel Coordination estimates for flights, trains, and/or hotel</label>
+												<p>Especially needed when airfare is involved. If you found a cheaper option, include that price alongside the Travel Coordination estimate.</p>
 											</div>
 										</div>
 										<div class="grant-check-item">
