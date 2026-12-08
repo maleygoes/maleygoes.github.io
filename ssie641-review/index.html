@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture player</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1423;--panel:#141f32;--ink:#f1f4f8;--muted:#9baac1;--gold:#f3d477;--line:#344158}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Segoe UI',sans-serif}main{max-width:1450px;margin:auto;padding:28px}header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px}h1{font-size:28px;font-weight:500;margin:0}#course{color:var(--muted);margin:3px 0}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px}video{width:100%;aspect-ratio:16/9;background:#070d17;border:1px solid var(--line);border-radius:7px;display:block}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button,a.button{padding:9px 13px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-decoration:none}button:hover,a.button:hover{border-color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.35;cursor:default}#play{background:var(--gold);color:var(--bg);min-width:94px}nav{display:flex;flex-direction:column;gap:8px}nav button{text-align:left;display:flex;gap:12px}nav button span{color:var(--muted);min-width:28px}nav button.active{border-color:var(--gold)}#status{font-size:13px;color:var(--muted);margin:8px 0}#notes{border-left:2px solid var(--gold);padding:14px 20px;background:var(--panel);margin-top:14px}#notes h2{font-size:17px;margin:0 0 8px}#notes p{white-space:pre-wrap}#cue-note{color:var(--gold)}[hidden]{display:none!important}.shortcuts{color:var(--muted);font-size:12px;margin-top:18px}@media(max-width:900px){.workspace{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}main{padding:16px}header{display:block}}
+</style>
+</head>
+<body><main>
+<header><div><h1 id="lecture-title"></h1><p id="course"></p></div><p>34 silent clips · 56 min 57 sec</p></header>
+<div class="workspace"><section aria-label="Lecture video">
+<video id="video" controls preload="metadata" playsinline poster="poster.jpg" aria-label="Current lecture animation"></video>
+<div class="controls"><button id="prev">Previous</button><button id="play">Play</button><button id="restart">Restart</button><button id="next">Next</button><button id="fullscreen">Full screen</button></div>
+<p id="status" role="status" aria-live="polite">Ready</p>
+<p id="cue-note" aria-live="polite"></p>
+<p>Choose a chapter and press Play. Each question pauses until you choose Continue.</p>
+<p class="shortcuts">Space: play/pause · N/P: next/previous · R: restart · F: full screen</p>
+</section><aside><nav id="chapters" aria-label="Lecture chapters"></nav></aside></div>
+<p class="shortcuts">Independent study aid for SSIE 641, based on <a href="https://skojaku.github.io/adv-net-sci/" style="color:inherit">Sadamori Kojaku’s course</a>. Not instructor-approved. Quiz numbers in the videos refer to the original class practice bank.</p>
+</main>
+<script id="lecture-data" type="application/json">{"title": "SSIE 641 — Visual Exam Review", "course": "SSIE 641 · Advanced Topics in Network Science", "theme": {"font": "Segoe UI", "background": "#0C1423", "foreground": "#F1F4F8", "muted": "#9BAAC1", "blue": "#65B9F3", "orange": "#F2AA70", "gold": "#F3D477", "mint": "#90D5C5"}, "scenes": [{"id": "m01-01", "title": "Read a graph and count degrees", "file": "clips/m01-01.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m01-02", "title": "Euler trails from parity", "file": "clips/m01-02.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m01-03", "title": "Connected, weakly connected, strongly connected", "file": "clips/m01-03.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m02-01", "title": "Distances and shortcuts", "file": "clips/m02-01.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m02-02", "title": "Three clustering coefficients", "file": "clips/m02-02.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m02-03", "title": "Compare with a random baseline", "file": "clips/m02-03.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m03-01", "title": "Random failures and targeted attacks", "file": "clips/m03-01.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m03-02", "title": "Why the second moment controls branching", "file": "clips/m03-02.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m03-03", "title": "Retained fraction and removal threshold", "file": "clips/m03-03.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m04-01", "title": "The friendship paradox from edge endpoints", "file": "clips/m04-01.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m04-02", "title": "Two sampling procedures, two answers", "file": "clips/m04-02.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m04-03", "title": "Read a heavy tail correctly", "file": "clips/m04-03.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m05-01", "title": "Cliques and relaxed community definitions", "file": "clips/m05-01.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m05-02", "title": "Peel a k-core", "file": "clips/m05-02.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m05-03", "title": "Cut, RatioCut, and Normalized Cut", "file": "clips/m05-03.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m05-04", "title": "Build modularity from its null model", "file": "clips/m05-04.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m05-05", "title": "When modularity misleads", "file": "clips/m05-05.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m05-06", "title": "SBM and degree correction", "file": "clips/m05-06.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m06-01", "title": "Choose the centrality for the job", "file": "clips/m06-01.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m06-02", "title": "A shortcut changes betweenness", "file": "clips/m06-02.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m06-03", "title": "Distance centralities and disconnected graphs", "file": "clips/m06-03.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m07-01", "title": "Build a transition matrix and take two steps", "file": "clips/m07-01.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m07-02", "title": "Stationarity from degree", "file": "clips/m07-02.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m07-03", "title": "Stationary does not always mean convergent", "file": "clips/m07-03.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m07-04", "title": "Bottlenecks, eigenmodes, and mixing", "file": "clips/m07-04.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m08-01", "title": "From adjacency to coordinates", "file": "clips/m08-01.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m08-02", "title": "Laplacian springs and the Fiedler vector", "file": "clips/m08-02.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m08-03", "title": "Random-walk contexts become embeddings", "file": "clips/m08-03.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m09-01", "title": "Laplacian action and total variation", "file": "clips/m09-01.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m09-02", "title": "Low-pass and high-pass graph filters", "file": "clips/m09-02.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m09-03", "title": "One message-passing layer and GCN", "file": "clips/m09-03.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m09-04", "title": "GraphSAGE and GAT", "file": "clips/m09-04.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m09-05", "title": "GIN, multisets, and the WL test", "file": "clips/m09-05.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}, {"id": "m09-06", "title": "Watch oversmoothing happen", "file": "clips/m09-06.mp4", "pauses": [{"time": 71.1, "note": "Predict an answer, then continue to the worked explanation."}]}]}</script>
+<script>
+'use strict';
+const lecture=JSON.parse(document.getElementById('lecture-data').textContent);
+const scenes=lecture.scenes,video=document.getElementById('video'),nav=document.getElementById('chapters');
+const play=document.getElementById('play'),status=document.getElementById('status');
+let current=0,nextPause=0;
+document.title=lecture.title+' · Lecture player';
+document.getElementById('lecture-title').textContent=lecture.title;
+document.getElementById('course').textContent=lecture.course||'';
+const colors={background:'--bg',foreground:'--ink',muted:'--muted',gold:'--gold'};
+for(const [key,property] of Object.entries(colors)){if(lecture.theme&&lecture.theme[key])document.documentElement.style.setProperty(property,lecture.theme[key])}
+scenes.forEach((s,i)=>{const button=document.createElement('button'),label=document.createElement('span');label.textContent=s.id;button.appendChild(label);button.appendChild(document.createTextNode(s.title));button.addEventListener('click',()=>load(i));nav.appendChild(button)});
+function load(i){
+  current=Math.max(0,Math.min(scenes.length-1,i));nextPause=0;
+  const s=scenes[current];video.pause();video.src=s.file;video.load();
+  document.getElementById('cue-note').textContent='';
+  [...nav.children].forEach((button,j)=>{button.classList.toggle('active',j===current);if(j===current)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current')});
+  document.getElementById('prev').disabled=current===0;
+  document.getElementById('next').disabled=current===scenes.length-1;
+  play.textContent='Play';status.textContent='Ready';
+}
+async function toggle(){if(video.paused){if(video.ended)nextPause=0;try{await video.play()}catch(e){status.textContent='Could not play. Open the clip from the clips folder.'}}else video.pause()}
+function restart(){nextPause=0;video.pause();video.currentTime=0;document.getElementById('cue-note').textContent='';status.textContent='Ready'}
+function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else if(video.requestFullscreen)video.requestFullscreen().catch(()=>{status.textContent='Use the video full-screen control.'})}
+document.getElementById('prev').onclick=()=>load(current-1);
+document.getElementById('next').onclick=()=>load(current+1);
+document.getElementById('restart').onclick=restart;
+document.getElementById('fullscreen').onclick=fullscreen;
+play.onclick=toggle;
+video.addEventListener('play',()=>{play.textContent='Pause';status.textContent='Playing'});
+video.addEventListener('pause',()=>{play.textContent='Play';if(!video.ended)status.textContent='Paused'});
+video.addEventListener('ended',()=>{play.textContent='Replay';status.textContent='Scene complete'});
+video.addEventListener('error',()=>{status.textContent='Video unavailable. Keep the player beside the clips folder.'});
+video.addEventListener('seeking',()=>{const points=scenes[current].pauses||[];nextPause=points.findIndex(p=>p.time>video.currentTime+.1);if(nextPause<0)nextPause=points.length});
+video.addEventListener('timeupdate',()=>{
+  if(video.paused||video.seeking)return;
+  const points=scenes[current].pauses||[];
+  if(nextPause<points.length&&video.currentTime>=points[nextPause].time){
+    const point=points[nextPause++];video.pause();video.currentTime=point.time;
+    play.textContent='Continue';status.textContent='Paused';
+    document.getElementById('cue-note').textContent=point.note||'';
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.isContentEditable||['INPUT','TEXTAREA','SELECT','BUTTON','VIDEO','A'].includes(e.target.tagName))return;
+  const key=e.key.toLowerCase();
+  if(key===' '){e.preventDefault();toggle()}else if(key==='n')load(current+1);else if(key==='p')load(current-1);else if(key==='r')restart();else if(key==='f')fullscreen();
+});
+load(0);
+</script></body></html>
